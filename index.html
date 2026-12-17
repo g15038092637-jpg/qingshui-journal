@@ -1,101 +1,15 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>清水山志 · 重庆云阳土家文化读本</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#163e38;font:16px/1.8 system-ui}button,input{font:inherit;color:inherit}button,a{cursor:pointer;background:none;border:0;padding:0;text-decoration:none;color:inherit}header,footer,.row,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px}header,footer,main{width:min(88%,1240px);margin:auto}header{height:82px}.brand,h1,h2,h3{font-family:STSong,SimSun,serif;margin:0}.brand{font-size:25px;font-weight:bold;gap:10px;letter-spacing:3px}.seal{display:inline-grid;place-items:center;background:#ae442c;color:#fff7df;border-radius:5px;width:36px;height:36px;transform:rotate(-4deg);padding-left:3px}nav{gap:36px;font-size:15px}nav a:hover,nav a.active,button:hover{color:#ad432d}#find{display:flex;align-items:center;gap:9px}#hero{position:relative;isolation:isolate;height:clamp(485px,42vw,655px);background:#ebe6d4;overflow:hidden}canvas{display:block;width:100%}#hero canvas{position:absolute;height:100%;inset:0;z-index:-1;object-fit:cover;object-position:65% center}.intro{width:min(88%,1240px);margin:auto;padding-top:clamp(65px,6vw,110px)}small,aside{font:600 12px/2 system-ui;letter-spacing:3px;color:#9e422b}h1{font-size:clamp(58px,6.5vw,112px);line-height:1.35;letter-spacing:.09em;margin:14px 0 4px}.intro p{letter-spacing:2px;margin:0 0 32px}.cta{background:#123e35;color:white;padding:13px 24px;border-radius:2px;display:inline-block;letter-spacing:2px}.cta:hover{background:#9c3824;color:white}.controls{position:absolute;bottom:26px;right:6%;color:white;font:18px Georgia;display:flex;align-items:center;gap:14px}.controls button{border:1px solid #fff9;border-radius:50%;width:43px;height:43px}.controls button:hover{background:white}.controls span{margin-right:12px;letter-spacing:2px}.row{margin:54px 0 26px}h2{font-size:36px;letter-spacing:3px}#tabs{display:flex;gap:5px}#tabs button{padding:6px 16px;border-radius:25px;font-size:14px}.on{background:#19493e;color:white!important}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 26px}article div{overflow:hidden;border-radius:5px;margin-bottom:14px}article canvas{transition:.6s}article:hover canvas{transform:scale(1.05)}h3{font-size:23px;margin:5px 0}article p{color:#576a61;margin:0;font-size:15px}footer{margin-top:76px;padding:28px 0;border-top:1px solid #ccc;font-size:13px}dialog{color:inherit;width:min(660px,94%);border:0;background:#faf8f0;padding:32px;max-height:88dvh}dialog::backdrop{background:#092820ad;backdrop-filter:blur(5px)}#close{float:right;font-size:27px;line-height:1}dialog p{line-height:2}dialog a{color:#a43e28}input{width:85%;padding:9px;background:none;border:1px solid #89998d}#matches a{display:block;padding:14px 0;border-bottom:1px solid #ddd}dialog canvas{margin:16px 0} 
-@media(max-width:820px){nav{display:none}#grid{grid-template-columns:repeat(2,1fr)}.row{align-items:start;flex-direction:column;gap:10px;margin:30px 0 19px}#tabs button{padding:6px 10px}header{height:68px}.brand{font-size:21px}#hero canvas{object-position:72% center}#hero:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#f6edd8 5%,#f6edd8bb 33%,transparent 66%);z-index:-1}.intro{padding-top:40px}.intro p{font-size:14px;letter-spacing:0}.controls{bottom:16px}h2{font-size:28px}dialog{padding:20px}}
-@media(max-width:570px){#grid{grid-template-columns:1fr}h1{font-size:13vw}#tabs{gap:0}footer{display:block}}
-</style>
-<header><a class=brand href="#home"><span class=seal>山</span>清水山志</a><nav><a href="#home">首页</a><a href="#c1">山水</a><a href="#c2">民俗</a><a href="#c3">乡里</a></nav><button id=find><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg>搜索</button></header>
-<section id=hero><canvas id=cover></canvas><div class=intro><aside>重庆 · 云阳　 /　 清水土家族乡</aside><h1></h1><p id=subtitle></p><a class=cta id=read>阅读专题　 ↗</a></div><div class=controls><span id=count></span><button aria-label="上一幅">←</button><button aria-label="下一幅">→</button></div></section>
-<main><div class=row><div><small>FIELD NOTES　 /　 01</small><h2>清水拾记</h2></div><div id=tabs></div></div><div id=grid></div></main>
-<footer><span>清水山志　·　独立文化读本　/　插画为山水意象</span><a href="#home">回到顶部 ↑</a></footer>
-<dialog><button id=close aria-label="关闭">×</button><section id=detail></section></dialog>
-<script>
-const $=s=>document.querySelector(s),cats=['全部','山水','民俗','乡里'],urls=["https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202608/t20260820_15956300.html","https://www.yunyang.gov.cn/zjyy_257/yyxq/xzjdmp/202412/t20241211_13882770.html","https://wap.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202608/t20260827_15986383.html","http://news.cqnews.net/1/detail/1257661244939800576/web/content_1257661244939800576.html","https://www.yunyang.gov.cn/bm_257/xgaj/zwgk_62088/jczfxxgk/jfzx/202608/t20260819_15951739.html","https://www.yunyang.gov.cn/zwxx_257/qxdt/202508/t20250804_14873344.html","http://www.cqnews.net/app/content_1533093468693417984.html","https://cq.cri.cn/2026-08-03/9b569cd8-6aa4-4bd3-9180-88d2b355ff43.html","https://www.yunyang.gov.cn/zwxx_257/bmjz/202412/t20241209_13874020.html","https://wap.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdmsxx/fp/fplyzyxxgk/202611/t20261102_16340019.html","http://www.cqzx.gov.cn/web/article/1531596291715338240/web/content_1531596291715338240.html","http://m.toutiao.com/group/7215749704615723535/","http://m.chinanews.com/wap/detail/chs/zw/284491.shtml","https://www.cqtzb.gov.cn/web/article/1415785589572472832/web/content_1415785589572472832.html","https://www.yyxrd.gov.cn/web/article/1445060863344070656/web/content_1445060863344070656.html","http://cq.people.com.cn/n2/2023/0411/c365411-40371995.html","https://app.cqrb.cn/html/2023-10-13/1588693_pc.html","http://m.toutiao.com/group/7241403409272996391/","http://cnews.chinadaily.com.cn/a/202610/13/WS6acdd554e4b09a165c78f014.html","https://www.yunyang.gov.cn/bm_257/xslj/zwxx_62085/dt/202210/t20221020_11207609.html","https://www.cqcb.com/news/117/2022-10-07/5048206.html","https://www.cqyylg.com/news-view.aspx?t=37&id=408"]
-const stories=[
-[1,'龙缸，山巅之下的深谷','沿着崖壁读懂云阳的喀斯特地貌。','在清水看山，有一个很特别的视角。目光越过脚边的岩石，顺着陡峭的石壁往下，才看见山体内部藏着的巨大天坑。龙缸这个名字，恰好形容了它口沿清晰、四壁深陡的样子。','雨水吸收二氧化碳后带有微弱的酸性。含有碳酸钙的岩石在漫长的岁月里逐渐溶蚀，裂隙扩大，地下形成空洞。再回头看云端廊桥，从崖壁伸出去的那一小段弧线，给这片地貌添了一把可见的尺度。',2],
-[2,'女儿会，围着篝火跳摆手舞','从迎客的拦门酒，到广场上的一圈舞步。','2025 年 8 月 2 日，清水乡哈格咋广场迎来第九届土家女儿会。入夜后，游客和当地居民一起围着篝火跳起摆手舞。广场上的圆圈越围越大，初来的人也能跟着身旁的人学动作。','一年后的第十届女儿会，把山水、土家风情和乡村发展串进三个篇章。迎客、展演和集体起舞各有位置。如果把两年的报道放在一起读，值得留意的是观众怎样一步步走进节庆。',5,7],
-[3,'火埠村，羊肚菌走出大山','一位返乡青年和她的四十亩菌田。','胡丽娟离开重庆主城回到火埠村，把积蓄投进羊肚菌种植。重庆日报报道这段创业经历时，田里的种植面积已达四十亩。菌帽上密密的凹坑像蜂巢，也成了这种山货在镜头前最醒目的标记。','从田间到网店，一朵菌要走两条路。一条是采收、分级和运输，另一条是让远方的买家认识产地。电商把后面这件事带进村里，也让村支书的日常多了面对镜头介绍农产品的工作。',16],
-[1,'清水湖，收网的季节','十二艘船怎样围起一场捕鱼节。','清水湖第二届捕鱼节上，十二艘捕捞船共同围鱼。岸上最热闹的时刻，是渔网渐渐收紧，水面被鱼尾拍出一片白浪。当天评出的鱼王重达十六千克。','把视线从鱼王移开，还能看到另一场相遇。经销商和餐饮企业来到湖边签约，湖里的鱼由此进入更远的市场。一场节庆也给游客留下了观察当地渔业的窗口。',19,20],
-[2,'从院坝到课堂的土家记忆','锣鼓、歌声和织锦怎样走进日常。','清水的地方文化里，有在田间劳作时响起的薅草锣鼓，也有竹台孝歌。两者都依靠人声传递，却各有自己的场合。读一份地方文化调查时，除了记下名字，还可以追问谁来唱、在哪里唱、唱给谁听。','校园为孩子们提供了接触这些传统的机会。大课间一起跳摆手舞，社团里认识土家织锦西兰卡普，传承人进课堂讲述亲历。一个地名、一件织物和一段动作，就这样有了联系。',14,12],
-[3,'清水乡的夏天，藏在林间','在重庆的地名里寻找一处高山凉意。','重庆市民政局的清凉地名专题里，清水乡有两组引人注意的数字。夏季平均气温约为 23℃，森林覆盖率达 74.5%。前一个数字让人想到体感，后一个数字则描出山乡的底色。','摊开乡镇名片，龙缸、岐山草场和清水湖给出了三种认识这里的方式。站在崖边看深度，到草场看开阔的天际线，再到湖边看两岸山林的倒影。',0,1]]
-</script>
-<script>
-function paint(el,k,wide=false){
-let seed=874+k*73,r=()=> (seed=seed*16807%2147483647)/2147483647
-let c=el.getContext('2d'),w=wide?1600:900,h=600
-el.width=w;el.height=h
-let [sky,light,ink,sun]=[['#ece6d1','#fff3d5','#063d38','#ce5432'],['#efcda3','#ffedcc','#632526','#dd4224'],['#dedec1','#fff0bf','#304633','#dc753a'],['#ccdedd','#ffefd7','#0d3952','#e9764e'],['#ead2b4','#fff5dc','#593342','#be3e27'],['#dae3c9','#fff1c8','#16464b','#ce6743']][k]
-function grad(a,b,t,u){let g=c.createLinearGradient(0,t,0,u);g.addColorStop(0,a);g.addColorStop(1,b);return g}
-function rect(x,y,a,b,color){c.fillStyle=color;c.fillRect(x,y,a,b)}
-function dot(x,y,a,color){c.fillStyle=color;c.beginPath();c.arc(x,y,a,0,7);c.fill()}
-rect(0,0,w,h,grad(sky,light,0,410))
-let sx=w*(wide?.735:.57)
-dot(sx,wide?154:163,wide?68:85,sun)
-for(let j=0;j<180;j++)rect(r()*w,100+r()*270,r()*240,1+r()*3,'#fff5d92a')
-for(let i=0;i<6;i++){
-let phase=r()*10,drift=0
-for(let x=0;x<w;x++){
-let q=x/w,amp=wide?Math.min(1,Math.max(0,(q-.29)*3.1)):1
-let y=210+i*52+Math.sin(x/98+phase)*55+Math.cos(x/43+i)*25+Math.sin(x/16+phase)*9+drift
-drift=.94*drift+r()*7-3.5
-if(wide)y=y*amp+(443+i*18+32*Math.sin(x/120+i))*(1-amp)
-if(i>=3)y+=95-210*Math.pow(q,6)-95*Math.pow(1-q,7)
-c.globalAlpha=.17+i*.12
-rect(x,y,1,600,grad(ink,light,y,y+190))
-rect(x,y,1,r()*100,ink+'37')
-if(i>2&&r()<.18){let size=r()*i*3;for(let a=0;a<size;a++)rect(x-a*.18,y-size+a,a*.36+1,1,ink)}
-}c.globalAlpha=1
-}
-rect(0,470,w,130,grad(light,ink+'ad',470,655))
-for(let i=0;i<1800;i++){let x=r()*w,y=470+r()*130;rect(x,y,2+r()*58,r()*2,Math.abs(x-sx)<r()*110?'#ffe6a5aa':r()<.45?'#fff9dd70':ink+'21')}
-for(let x=0;x<w;x++){let d=Math.min(x,w-x);let y=397+Math.sqrt(d)*9+12*Math.sin(x/80)+r()*8;rect(x,y,1,600,ink);if(y<540&&r()<.3){let z=r()*55;for(let a=0;a<z;a++)rect(x-a*.13*r(),y-z+a,a*.22+1,2,ink)}}
-c.strokeStyle=ink;c.lineWidth=2
-for(let i=0;i<8;i++){let x=sx-95-r()*135,y=(wide&&innerWidth<821?30:120)+r()*(wide&&innerWidth<821?40:100),b=4+r()*11;c.beginPath();c.moveTo(x-b,y-5);c.quadraticCurveTo(x,y-3,x,y+3);c.quadraticCurveTo(x+3,y-5,x+b,y-6);c.stroke()}
-if(k===1||k===4){
-for(let j=0;j<3;j++){
-let x=w-60-j*96,y=105+(j%2)*72
-rect(x-1,0,2,y,ink);rect(x-3,y,6,90,sun)
-for(let d=-2;d<=2;d++){c.beginPath();c.ellipse(x+d*12,y,16,43-3*d*d,0,0,7);c.fillStyle=d===0?'#ed6b32':'#ba3820';c.fill()}
-rect(x-17,y-46,34,7,ink);rect(x-17,y+39,34,7,ink)
-}}
-let bx=w*(wide?.635:.51)
-c.translate(bx,519);c.fillStyle=ink;c.beginPath();c.moveTo(-56,-9);c.quadraticCurveTo(0,0,56,-9);c.lineTo(41,2);c.lineTo(-40,2);c.fill()
-c.beginPath();c.arc(10,-5,16,Math.PI,2*Math.PI);c.fill();rect(-27,-25,5,20,ink);dot(-25,-29,4,ink);rect(-32,-32,14,2,ink);c.beginPath();c.moveTo(-32,-28);c.lineTo(-5,5);c.stroke()
-for(let i=0;i<22;i++)rect(-45+r()*60,4+r()*16,24*r(),1,ink+'65')
-let im=c.getImageData(0,0,w,h),p=im.data
-for(let i=0;i<p.length;i+=4){let n=r()*18-9;p[i]+=n;p[i+1]+=n;p[i+2]+=n}c.putImageData(im,0,0)
-}
-let slide=0,modal=$('dialog'),detail=$('#detail')
-function show(i){
-slide=(i+3)%3;let n=[0,1,3][slide]
-paint($('#cover'),n,true)
-$('h1').textContent=['云上清水','土家之夜','湖上秋声'][slide]
-$('#subtitle').textContent=['循着云阳的山路，走进土家人的四季。',stories[1][2],stories[3][2]][slide]
-$('#read').href='#a'+n;$('#count').textContent='0'+(slide+1)+'　/　03'}
-show(0)
-document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>show(slide+2*i-1))
-function list(n){
-$('#tabs').innerHTML=cats.map((s,i)=>'<button class="'+(n===i?'on':'')+'" onclick="location.hash=\'c'+i+'\'">'+s+'</button>').join('')
-$('#grid').innerHTML=stories.map(([t,title,desc],i)=>n&&n!==t?'':'<article><a href="#a'+i+'"><div><canvas id="pic'+i+'"></canvas></div><small>'+cats[t]+'　 /　 0'+(i+1)+'</small><h3>'+title+'</h3><p>'+desc+'</p></a></article>').join('')
-stories.forEach((_,i)=>{let el=$('#pic'+i);if(el)paint(el,i)})
-}
-let last='#home'
-function route(){
-let hash=location.hash||'#home'
-if(/^#a[0-5]$/.test(hash)){
-let i=+hash[2],[t,title,desc,a,b,...links]=stories[i]
-detail.innerHTML='<small>'+cats[t]+'　/　清水拾记</small><h2>'+title+'</h2><canvas></canvas><p>'+a+'</p><p>'+b+'</p>'+links.map((j,m)=>'<a target="_blank" rel="noopener" href="'+urls[j]+'">参考报道 '+(m+1)+' ↗　</a>').join('')
-paint($('#detail canvas'),i);modal.showModal();modal.scrollTop=0;return}
-modal.close();last=hash
-list(/^#c[0-3]$/.test(hash)?+hash[2]:0)
-document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===hash))
-if(hash.startsWith('#c'))$('main').scrollIntoView();else scrollTo(0,0)}
-onhashchange=route;route()
-function dismiss(){modal.close();if(location.hash.startsWith('#a'))history.replaceState(null,'',last)}
-$('#close').onclick=dismiss;modal.oncancel=dismiss
-$('#find').onclick=()=>{
-detail.innerHTML='<input type=search placeholder="搜索地名、民俗或文章" aria-label="搜索文章"><div id=matches></div>'
-let box=$('input')
-box.oninput=()=>$('#matches').innerHTML=stories.map((s,i)=>(cats[s[0]]+s.slice(1,5).join('')).includes(box.value.trim())?'<a href="#a'+i+'">'+s[1]+' ↗</a>':'').join('')||'<p>没有找到相关内容，试试“龙缸”或“摆手舞”。</p>'
-box.oninput();modal.showModal();box.focus()}
-</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清水山志 · 云阳土家文化与旅行</title>
+<meta name="description" content="看清水乡的山水、民俗与村落，读地方报道，找龙缸、清水湖和岐山草场的出游灵感。">
+<link rel="stylesheet" href="site.css">
+<header><div class="wrap row">
+<a class="brand" href="#home"><b>山</b>清水山志</a><div class="sub">重庆 · 云阳<br>清水土家族乡</div>
+<form><input type="search" aria-label="站内搜索" placeholder="搜龙缸、女儿会、吊脚楼…" maxlength="60"><button>搜索</button></form>
+<a href="#saved" class="save">☆ 收藏夹</a></div></header>
+<nav><div class="wrap"></div></nav>
+<main class="wrap"></main>
+<footer><div class="wrap"><div class="row"><a class="brand" href="#home"><b>山</b>清水山志</a><a href="#about">关于与来源</a><a href="#guide">旅行指南</a><a href="#all">全部文章</a><button onclick="scrollTo(0,0)">回到顶部 ↑</button></div>
+<p>重庆 · 云阳 · 清水土家族乡　｜　独立文化读本，非政府或景区官方网站。站内插画由 AI 生成，仅为意象示意。</p></div></footer>
+<script src="data.js"></script><script src="site.js"></script></html>
